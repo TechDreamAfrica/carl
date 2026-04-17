@@ -1,0 +1,29 @@
+# Render deployment configuration
+# https://render.com/docs/render-yaml
+
+services:
+  - type: web
+    name: carl-ai
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false          # set manually in Render dashboard
+      - key: OPENAI_MODEL
+        value: gpt-4o
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_NUMBER
+        sync: false
+      - key: DATABASE_URL
+        sync: false          # use Render PostgreSQL add-on URL
+      - key: VALIDATE_TWILIO_SIGNATURE
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
